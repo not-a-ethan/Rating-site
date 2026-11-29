@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { ThemeProvider } from "next-themes";
 
 import { Link, Toast } from "@heroui/react";
+
+import { auth } from "@/utils/auth";
+import { isAdminServer } from "@/utils/functions";
 
 import { ThemeSwitcher } from "./components/ThemeSwitcher";
 
@@ -24,11 +28,15 @@ export const metadata: Metadata = {
   description: "Site to rate activities",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  const isAdmin: boolean = session ? await isAdminServer(session) : false;
+
   return (
     <html 
       lang="en"
@@ -38,7 +46,7 @@ export default function RootLayout({
         <ThemeProvider>
           {children}
 
-          <footer><Link href="/">Home</Link> | <Link href="activities">Activities</Link> | <ThemeSwitcher className="inline" /></footer>
+          <footer><Link href="/">Home</Link> | <Link href="activities">Activities</Link> | <Link href="account">Account</Link> | {isAdmin ? <Link href="/admin">Admin</Link> : <></>} <ThemeSwitcher className="inline" /></footer>
 
           <Toast.Provider />
         </ThemeProvider>
