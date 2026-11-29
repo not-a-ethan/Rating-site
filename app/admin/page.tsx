@@ -1,11 +1,12 @@
 "use client";
 
+import React from "react";
+
 import { redirect } from "next/navigation";
 
 import { Button, Form, Label, Modal, Input, toast } from "@heroui/react";
 
 import { authClient } from "@/lib/auth-client";
-import React from "react";
 
 export default function Page() {
     const {
@@ -17,9 +18,11 @@ export default function Page() {
 
     if (!session && !isPending) {
         redirect("/signin");
+    } else if (session) {
+        if (session["user"]["role"] !== "admin") {
+            redirect("/activities");
+        };
     };
-
-    // Check for admin too not only logged in
 
     function createActivity(e: React.SyntheticEvent<HTMLFormElement>): void {
         e.preventDefault();
@@ -437,7 +440,7 @@ export default function Page() {
                             </Modal.Header>
 
                             <Modal.Body>
-                                <Form onSubmit={(e) => {e.preventDefault()}}>
+                                <Form onSubmit={demoteAdmin}>
                                     <Label htmlFor="demoteEmail">Email:</Label>
                                     <Input type="email" id="demoteEmail" name="demoteEmail" required />
 

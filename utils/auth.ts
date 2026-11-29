@@ -15,7 +15,7 @@ export const auth = betterAuth({
     },
     plugins: [
         username(),
-        admin({})
+        admin()
     ],
     user: {
         changeEmail: {
