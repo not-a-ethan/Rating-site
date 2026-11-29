@@ -34,6 +34,24 @@ export default function Page() {
             return;
         };
 
+        try {
+            authClient.changeEmail({
+                "newEmail": email,
+                "callbackURL": "/account"
+            })
+        } catch (e) {
+            console.error(e);
+
+            toast("Something went wrong changing email", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        };
+
+        /*
+        changing email is done on the client
+
         fetch("../api/account", {
             method: "PUT",
             body: JSON.stringify({
@@ -54,6 +72,7 @@ export default function Page() {
                 }
             });
         });
+        */
     };
 
     function deleteAccount(): void {
@@ -68,12 +87,24 @@ export default function Page() {
         .catch(e => {
             console.error(e);
 
-            toast("Something went wrong deleting account", {
+            toast("Something went wrong deleting your data", {
                 actionProps: {
                     variant: "danger"
                 }
             });
         });
+
+        try {
+            authClient.deleteUser();
+        } catch (e) {
+            console.error(e);
+
+            toast("Something went wrong deleting account", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        };
     };
 
     return (
