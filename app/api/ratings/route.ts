@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
 
-import { auth } from "../../../utils/auth";
-
-import { sql } from "../../../utils/sql";
+import { auth } from "@/utils/auth";
+import { sql } from "@/utils/sql";
+import { isAdminServer } from "@/utils/functions";
 
 import { ActivitiesTable, RatingsTable, UserTable } from "@/utils/types";
 
@@ -324,7 +324,7 @@ export async function DELETE(req: NextRequest): Promise<NextResponse> {
             )
         };
 
-        if (rating[0]["userid"] !== userid) {
+        if (rating[0]["userid"] !== userid && !isAdminServer(session)) {
             return NextResponse.json(
                 {
                     "error": "Not your rating"
@@ -344,7 +344,11 @@ export async function DELETE(req: NextRequest): Promise<NextResponse> {
     };
 
     try {
-        await sql`DELETE FROM ratings WHERE id=${ratingId} AND userid=${userid};`;
+        if (await isAdminServer(session)) {
+            await sql`DELETE FROM ratings WHERE id=${ratingId};`;
+        } else {
+            await sql`DELETE FROM ratings WHERE id=${ratingId} AND userid=${userid};`;
+        };
     } catch (e) {
         return NextResponse.json(
             {

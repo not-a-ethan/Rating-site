@@ -1,7 +1,7 @@
 import { Pool } from "pg";
 
 import { betterAuth } from "better-auth";
-import { username } from "better-auth/plugins";
+import { admin, username } from "better-auth/plugins";
 
 export const auth = betterAuth({
      database: new Pool({
@@ -14,7 +14,8 @@ export const auth = betterAuth({
         enabled: true
     },
     plugins: [
-        username()
+        username(),
+        admin({})
     ],
     user: {
         changeEmail: {

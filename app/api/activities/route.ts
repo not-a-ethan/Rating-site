@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 
 import { auth } from "@/utils/auth";
 import { sql } from "@/utils/sql";
+import { isAdminServer } from "@/utils/functions";
 
 import { ActivitiesTable } from "@/utils/types";
 
@@ -94,7 +95,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    // Limit to admins
+    if (!(await isAdminServer(session))) {
+        return NextResponse.json(
+            {
+                "error": "You are not an admin"
+            },
+            { status: 403 }
+        );
+    };
 
     const userId: string = session["session"]["userId"];
 
@@ -151,7 +159,14 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    // Limit to admins
+    if (!await isAdminServer(session)) {
+        return NextResponse.json(
+            {
+                "error": "You are not an admin"
+            },
+            { status: 403 }
+        );
+    };
 
     const userId: string = session["session"]["userId"];
 
@@ -248,8 +263,16 @@ export async function DELETE(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    // Limit to admins
+    if (!await isAdminServer(session)) {
+        return NextResponse.json(
+            {
+                "error": "You are not an admin"
+            },
+            { status: 403 }
+        );
+    };
 
+        
     const userId: string = session["session"]["userId"];
 
     const body = await req.json();
