@@ -5,9 +5,6 @@ import { auth } from "@/utils/auth";
 
 import { sql } from "@/utils/sql";
 
-/*
-Changing email must be done on the client for BetterAuth
-
 export async function PUT(req: NextRequest): Promise<NextResponse> {
     const session = await auth.api.getSession({ headers: await headers() });
 
@@ -20,10 +17,55 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    const id: string = session["session"]["userId"];
+    const userId: string = session["session"]["userId"];
 
+    const body = await req.json();
+    const oldPassword = body["oldPassword"];
+    const newPassword = body["newPassword"];
+
+    if (!oldPassword || oldPassword.trim().length === 0) {
+        return NextResponse.json(
+            {
+                "error": "That is not a valid old password"
+            },
+            { status: 400 }
+        );
+    };
+
+    if (!newPassword || newPassword.trim().length === 0) {
+        return NextResponse.json(
+            {
+                "error": "That is not a valid new password"
+            },
+            { status: 400 }
+        );
+    };
+
+    try {
+        await auth.api.changePassword({
+            body: {
+                "currentPassword": oldPassword,
+                "newPassword": newPassword,
+                "revokeOtherSessions": true
+            },
+            headers: await headers()
+        });
+    } catch (e) {
+        console.error(e);
+
+        return NextResponse.json(
+            {
+                "error": "Something went wrong changing your password"
+            },
+            { status: 500 }
+        );
+    };
+
+    return NextResponse.json(
+        {},
+        { status: 200 }
+    );
 };
-*/
 
 export async function DELETE(req: NextRequest): Promise<NextResponse> {
     const session = await auth.api.getSession({ headers: await headers() });

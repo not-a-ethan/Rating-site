@@ -48,14 +48,36 @@ export default function Page() {
                 }
             });
         };
+    };
 
-        /*
-        changing email is done on the client
+    function changePassword(e: React.SyntheticEvent<HTMLFormElement>): void {
+        e.preventDefault();
 
-        fetch("../api/account", {
+        const formData = new FormData(e.currentTarget);
+        const oldPassword: string|undefined = formData.get("oldPassword")?.toString();
+        const newPassword: string|undefined = formData.get("newPassword")?.toString();
+
+        if (!oldPassword || oldPassword.trim().length === 0) {
+            toast("That is not a valid old password", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        };
+
+        if (!newPassword || newPassword.trim().length === 0) {
+            toast("That is not a valid new password", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        };
+
+        fetch("../aoi/account", {
             method: "PUT",
             body: JSON.stringify({
-                email: email
+                oldPassword: oldPassword,
+                newPassword: newPassword
             })
         })
         .then(res => {
@@ -66,13 +88,12 @@ export default function Page() {
         .catch(e => {
             console.error(e);
 
-            toast("Something went wrong changing email", {
+            toast("Something went wrong changing password", {
                 actionProps: {
                     variant: "danger"
                 }
             });
         });
-        */
     };
 
     function deleteAccount(): void {
@@ -153,6 +174,34 @@ export default function Page() {
                                     <Button variant="danger" onClick={deleteAccount}>Delete Account</Button>
                                 </Modal.Body>
                             </Modal.Header>
+                        </Modal.Dialog>
+                    </Modal.Container>
+                </Modal.Backdrop>
+            </Modal>
+
+            <Modal>
+                <Button>Change Password</Button>
+
+                <Modal.Backdrop>
+                    <Modal.Container>
+                        <Modal.Dialog>
+                            <Modal.CloseTrigger />
+
+                            <Modal.Header>
+                                <Modal.Heading>Change Passoword</Modal.Heading>
+                            </Modal.Header>
+
+                            <Modal.Body>
+                                <Form onSubmit={changePassword}>
+                                    <Label htmlFor="oldPassword">Current Password</Label>
+                                    <Input type="password" name="oldPassword" id="oldPassword" required />
+
+                                    <Label htmlFor="newPassword">New Password</Label>
+                                    <Input type="password" name="newPassword" id="newPassword" required />
+
+                                    <Button type="submit">Change Password</Button>
+                                </Form>
+                            </Modal.Body>
                         </Modal.Dialog>
                     </Modal.Container>
                 </Modal.Backdrop>

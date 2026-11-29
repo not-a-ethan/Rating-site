@@ -4,7 +4,7 @@ Ability to rate different activities. This project is meant to be used by orgs. 
 
 This is still a work in progress and is not fully functional. Nothing with admins is working (or made) and only the basic user end UI and functionality is done. I still need to show average acitvity ratings and allow users to edit and delete their ratings. In addition I need to add the ability for users to be able to edit their accounts (usernames, passwords, etc)
 
-You can test it at https://rating-site-rho.vercel.app/
+You can test it at https://rating-site-rho.vercel.app/signin
 
 ## Dev
 
