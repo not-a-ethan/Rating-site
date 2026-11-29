@@ -220,6 +220,82 @@ export default function Page() {
         });
     };
 
+    function promoteAdmin(e: React.SyntheticEvent<HTMLFormElement>): void {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+        const email: string|undefined = formData.get("promoteEmail")?.toString();
+
+        if (!email || email.trim().length === 0) {
+            toast("That is not a valid email", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+
+            return;
+        };
+
+        fetch("../api/admin/users", {
+            method: "PUT",
+            body: JSON.stringify({
+                email: email
+            })
+        })
+        .then(res => {
+            if (!res.ok) {
+                throw new Error("Response was not ok");
+            };
+        })
+        .catch(e => {
+            console.error(e);
+
+            toast("Something went wrong promoting to admin", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        });
+    };
+
+    function demoteAdmin(e: React.SyntheticEvent<HTMLFormElement>): void {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+        const email: string|undefined = formData.get("demoteEmail")?.toString();
+
+        if (!email || email.trim().length === 0) {
+            toast("That is not a valid email", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+
+            return;
+        };
+
+        fetch("../api/admin/users", {
+            method: "DELETE",
+            body: JSON.stringify({
+                email: email
+            })
+        })
+        .then(res => {
+            if (!res.ok) {
+                throw new Error("Response was not ok");
+            };
+        })
+        .catch(e => {
+            console.error(e);
+
+            toast("Something went wrong demoting from admin", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        });
+    };
+
     return (
         <div>
             <h1>Admin</h1>
@@ -309,11 +385,63 @@ export default function Page() {
                             </Modal.Header>
 
                             <Modal.Body>
-                                <Form onSubmit={(e) => e.preventDefault()}>
+                                <Form onSubmit={deleteActivity}>
                                     <Label htmlFor="deleteid">Activity Id</Label>
                                     <Input type="number" id="deleteid" name="deleteid" required />
 
                                     <Button type="submit" variant="danger">Delete Activity</Button>
+                                </Form>
+                            </Modal.Body>
+                        </Modal.Dialog>
+                    </Modal.Container>
+                </Modal.Backdrop>
+            </Modal>
+
+            <h2>Users</h2>
+
+            <Modal>
+                <Button>Promote to Admin</Button>
+
+                <Modal.Backdrop>
+                    <Modal.Container>
+                        <Modal.Dialog>
+                            <Modal.CloseTrigger />
+                            
+                            <Modal.Header>
+                                <Modal.Heading>Promote to Admin</Modal.Heading>
+                            </Modal.Header>
+
+                            <Modal.Body>
+                                <Form onSubmit={promoteAdmin}>
+                                    <Label htmlFor="promoteEmail">Email:</Label>
+                                    <Input type="email" id="promoteEmail" name="promoteEmail" required />
+
+                                    <Button type="submit">Promote user to admin</Button>
+                                </Form>
+                            </Modal.Body>
+                        </Modal.Dialog>
+                    </Modal.Container>
+                </Modal.Backdrop>
+            </Modal>
+
+            <Modal>
+                <Button>Demote from Admin</Button>
+
+                <Modal.Backdrop>
+                    <Modal.Container>
+                        <Modal.Dialog>
+                            <Modal.CloseTrigger />
+
+                            <Modal.Header>
+                                <Modal.Heading>Demote from admin</Modal.Heading>
+                            </Modal.Header>
+
+                            <Modal.Body>
+                                <Form onSubmit={(e) => {e.preventDefault()}}>
+                                    <Label htmlFor="demoteEmail">Email:</Label>
+                                    <Input type="email" id="demoteEmail" name="demoteEmail" required />
+
+                                    <Button type="submit">Demote from admin</Button>
                                 </Form>
                             </Modal.Body>
                         </Modal.Dialog>
