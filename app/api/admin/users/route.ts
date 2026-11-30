@@ -28,7 +28,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
     const body = await req.json();
     const email = body["json"];
 
-    if (!email || email.trim().length === 0) {
+    if (!email || typeof email !== "string" || email.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "That is not a valid email"
@@ -115,7 +115,7 @@ export async function DELETE(req: NextRequest): Promise<NextResponse> {
     const body = await req.json();
     const email = body["email"];
 
-    if (!email || email.trim().length === 0) {
+    if (!email || typeof email !== "string" || email.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "That is not a valid value for the email"

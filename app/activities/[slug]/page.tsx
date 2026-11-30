@@ -103,7 +103,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
         const description: string|undefined = formData.get("description")?.toString();
         const rating: number|undefined = Number(formData.get("rating")?.toString());
 
-        if (!title || title.trim().length === 0) {
+        if (!title || typeof title !== "string" || title.trim().length === 0) {
             toast("That is not a valid title", {
                 actionProps: {
                     variant: "danger"
@@ -113,7 +113,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
             return;
         };
 
-        if (!description || description.trim().length === 0) {
+        if (!description || typeof description !== "string" || description.trim().length === 0) {
             toast("That is not a valid description", {
                 actionProps: {
                     variant: "danger"
@@ -123,7 +123,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
             return;
         };
 
-        if (!rating || Number.isNaN(rating) || rating < 0 || rating > 10) {
+        if (!rating || typeof rating !== "number" || Number.isNaN(rating) || rating < 0 || rating > 10) {
             toast("That is not a valid rating", {
                 actionProps: {
                     variant: "danger"
@@ -167,7 +167,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
         const description: string|undefined = formData.get("newDescription")?.toString();
         const rating: number = Number(formData.get("newRatings")?.toString());
 
-        if (!title || title.trim().length === 0) {
+        if (!title || typeof title !== "string" || title.trim().length === 0) {
             toast("That is not a valid title", {
                 actionProps: {
                     variant: "danger"
@@ -177,7 +177,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
             return;
         };
 
-        if (!description || description.trim().length === 0) {
+        if (!description || typeof description !== "string" || description.trim().length === 0) {
             toast("That is not a valid description", {
                 actionProps: {
                     variant: "danger"
@@ -187,7 +187,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
             return;
         };
 
-        if (!rating || Number.isNaN(rating) || rating < 0 || rating > 10) {
+        if (!rating || typeof rating !== "number" || Number.isNaN(rating) || rating < 0 || rating > 10) {
             toast("That is not a valid rating", {
                 actionProps: {
                     variant: "danger"

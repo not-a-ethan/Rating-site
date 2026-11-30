@@ -110,7 +110,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const name: string = body["name"];
     const description: string = body["description"];
     
-    if (!name || name.trim().length === 0) {
+    if (!name || typeof name !== "string" || name.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "Not a valid name"
@@ -119,7 +119,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (!description || description.trim().length === 0) {
+    if (!description || typeof description !== "string" || description.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "Not a valid description"
@@ -175,7 +175,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
     const name: string = body["name"];
     const description: string = body["descrption"];
 
-    if (!id || Number.isNaN(id) || id < 1) {
+    if (!id || typeof id !== "number" || Number.isNaN(id) || id < 1) {
         return NextResponse.json(
             {
                 "error": "Not a valid activity id"
@@ -215,7 +215,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (name && name.trim().length !== 0) {
+    if (name && typeof name === "string" && name.trim().length !== 0) {
         try {
             await sql`UPDATE activities SET name=${name} WHERE id=${id} userid=${userId};`;
         } catch (e) {
@@ -230,7 +230,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         };
     };
 
-    if (description && description.trim().length !== 0) {
+    if (description && typeof description === "string" && description.trim().length !== 0) {
         try {
             await sql`UPDATE activities SET description=${description} WHERE id=${id} AND userid=${userId};`;
         } catch (e) {
@@ -278,7 +278,7 @@ export async function DELETE(req: NextRequest): Promise<NextResponse> {
     const body = await req.json();
     const id: number = body["id"];
 
-    if (!id || Number.isNaN(id) || id < 1) {
+    if (!id || typeof id !== "number" || Number.isNaN(id) || id < 1) {
         return NextResponse.json(
             {
                 "error": "That is not a valid id"

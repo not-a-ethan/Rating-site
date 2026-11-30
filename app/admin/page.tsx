@@ -33,7 +33,7 @@ export default function Page() {
         const name: string|undefined = formData.get("name")?.toString();
         const description: string|undefined = formData.get("description")?.toString();
 
-        if (!name || name.trim().length == 0) {
+        if (!name || typeof name !== "string" || name.trim().length == 0) {
             toast("That is not a valid name", {
                 actionProps: {
                     variant: "danger"
@@ -43,7 +43,7 @@ export default function Page() {
             return;
         };
 
-        if (!description || description.trim().length === 0) {
+        if (!description || typeof description !== "string" || description.trim().length === 0) {
             toast("That is not a valid description", {
                 actionProps: {
                     variant: "danger"
@@ -153,7 +153,7 @@ export default function Page() {
             return;
         };
 
-        if (!name || name.trim().length === 0) {
+        if (!name || typeof name !== "string" || name.trim().length === 0) {
             toast("That is not a valid name", {
                 actionProps: {
                     variant: "danger"
@@ -163,7 +163,7 @@ export default function Page() {
             return;
         };
 
-        if (!description || description.trim().length === 0) {
+        if (!description || typeof description !== "string" || description.trim().length === 0) {
             toast("That is not a valid description", {
                 actionProps: {
                     variant: "danger"
@@ -203,6 +203,16 @@ export default function Page() {
         const formData = new FormData(e.currentTarget);
         const id: number = Number(formData.get("deleteid"));
 
+        if (!id || typeof id !== "number" || Number.isNaN(id) || id < 0) {
+            toast("That is not a valid project id", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+
+            return;
+        };
+
         fetch("../api/activities", {
             method: "DELETE",
             body: JSON.stringify({
@@ -231,7 +241,7 @@ export default function Page() {
         const formData = new FormData(e.currentTarget);
         const email: string|undefined = formData.get("promoteEmail")?.toString();
 
-        if (!email || email.trim().length === 0) {
+        if (!email || typeof email !== "string" || email.trim().length === 0) {
             toast("That is not a valid email", {
                 actionProps: {
                     variant: "danger"
@@ -269,7 +279,7 @@ export default function Page() {
         const formData = new FormData(e.currentTarget);
         const email: string|undefined = formData.get("demoteEmail")?.toString();
 
-        if (!email || email.trim().length === 0) {
+        if (!email || typeof email !== "string" || email.trim().length === 0) {
             toast("That is not a valid email", {
                 actionProps: {
                     variant: "danger"

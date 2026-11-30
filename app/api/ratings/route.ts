@@ -22,7 +22,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     const searchParams: any = req.nextUrl.searchParams;
     const activityId: number = Number(searchParams.get("activityId"));    
 
-    if (!activityId || Number.isNaN(activityId) || activityId < 1) {
+    if (!activityId || typeof activityId !== "number" || Number.isNaN(activityId) || activityId < 1) {
         return NextResponse.json(
             {
                 "error": "Not a valid activity id"
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const description: string = body["description"];
     const rating: number = body["rating"];
 
-    if (!activityId || Number.isNaN(activityId) || activityId < 1) {
+    if (!activityId || typeof activityId !== "number" || Number.isNaN(activityId) || activityId < 1) {
         return NextResponse.json(
             {
                 "error": "Not a valid activity id"
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (!title || title.trim().length === 0) {
+    if (!title || typeof title !== "string" || title.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "That is not a valid title"
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (!description || description.trim().length === 0) {
+    if (!description || typeof description !== "string" || description.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "Not a valid description"
@@ -126,7 +126,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if ((!rating && rating !== 0) || Number.isNaN(rating) || rating < 0 || rating > 5) {
+    if (!rating || typeof rating !== "number" || Number.isNaN(rating) || rating < 0 || rating > 5) {
         return NextResponse.json(
             {
                 "error": "Not a valid rating"
@@ -196,7 +196,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
     const description: string = body["description"];
     const rating: number = body["ratings"];
 
-    if (!id || Number.isNaN(id) || id < 1) {
+    if (!id || typeof id !== "number" || Number.isNaN(id) || id < 1) {
         return NextResponse.json(
             {
                 "error": "Not a valid rating id"
@@ -205,7 +205,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (!title || title.trim().length === 0) {
+    if (!title || typeof title !== "string" || title.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "That is not a valid title"
@@ -214,7 +214,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (!description || description.trim().length === 0) {
+    if (!description || typeof description !== "string" || description.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "That is not a valid description"
@@ -223,7 +223,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (!rating || Number.isNaN(rating) || rating < 0 || rating > 10) {
+    if (!rating || typeof rating !== "number" || Number.isNaN(rating) || rating < 0 || rating > 10) {
         return NextResponse.json(
             {
                 "error": "That is not a valid rating"
@@ -263,7 +263,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
     
-    if (title && title.trim().length > 0) {
+    if (title && typeof title === "string" && title.trim().length > 0) {
         try {
             await sql`UPDATE ratings SET title=${title} WHERE userid=${userId} AND id=${id};`;
         } catch (e) {
@@ -278,7 +278,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         };
     };
 
-    if (description && description.trim().length > 0) {
+    if (description && typeof description === "string" && description.trim().length > 0) {
         try {
             await sql`UPDATE ratings SET description=${description} WHERE userid=${userId} AND id=${id};`;
         } catch (e) {
@@ -293,7 +293,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         };
     };
 
-    if (rating && !Number.isNaN(rating) && rating >= 0 && rating <= 5) {
+    if (rating && typeof rating === "number" && !Number.isNaN(rating) && rating >= 0 && rating <= 5) {
         try {
             await sql`UPDATE ratings SET rating=${rating} WHERE userid=${userId} AND id=${id};`;
         } catch (e) {
@@ -330,7 +330,7 @@ export async function DELETE(req: NextRequest): Promise<NextResponse> {
     const body: any = await req.json();
     const ratingId: number = body["ratingId"];
 
-    if (!ratingId || Number.isNaN(ratingId) || ratingId < 1) {
+    if (!ratingId || typeof ratingId !== "number" || Number.isNaN(ratingId) || ratingId < 1) {
         return NextResponse.json(
             {
                 "error": "Not a valid rating id"

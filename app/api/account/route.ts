@@ -17,13 +17,11 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    const userId: string = session["session"]["userId"];
-
     const body = await req.json();
     const oldPassword = body["oldPassword"];
     const newPassword = body["newPassword"];
 
-    if (!oldPassword || oldPassword.trim().length === 0) {
+    if (!oldPassword || typeof oldPassword !== "string" || oldPassword.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "That is not a valid old password"
@@ -32,7 +30,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
-    if (!newPassword || newPassword.trim().length === 0) {
+    if (!newPassword || typeof newPassword !== "string" || newPassword.trim().length === 0) {
         return NextResponse.json(
             {
                 "error": "That is not a valid new password"

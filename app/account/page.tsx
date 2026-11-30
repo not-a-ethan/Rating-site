@@ -59,7 +59,7 @@ export default function Page() {
         const oldPassword: string|undefined = formData.get("oldPassword")?.toString();
         const newPassword: string|undefined = formData.get("newPassword")?.toString();
 
-        if (!oldPassword || oldPassword.trim().length === 0) {
+        if (!oldPassword || typeof oldPassword !== 'string' || oldPassword.trim().length === 0) {
             toast("That is not a valid old password", {
                 actionProps: {
                     variant: "danger"
@@ -67,7 +67,7 @@ export default function Page() {
             });
         };
 
-        if (!newPassword || newPassword.trim().length === 0) {
+        if (!newPassword || typeof newPassword !== "string" || newPassword.trim().length === 0) {
             toast("That is not a valid new password", {
                 actionProps: {
                     variant: "danger"
