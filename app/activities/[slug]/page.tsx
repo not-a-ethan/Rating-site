@@ -4,7 +4,7 @@ import { use, useState, useEffect } from "react";
 
 import { redirect } from "next/navigation";
 
-import { Button, Card, Form, Input, Label, Modal, TextField, toast } from "@heroui/react";
+import { Button, Card, Form, Input, Label, Modal, PressEvent, TextField, toast } from "@heroui/react";
 
 import { authClient } from "@/lib/auth-client";
 
@@ -222,6 +222,41 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
         });
     };
 
+    function deleteRating(e: PressEvent): void {
+        const id: number = Number(e.target.id);
+
+        if (!id || typeof id !== "number" || Number.isNaN(id) || id < 1) {
+            toast("That is not a valid rating id", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+
+            return;
+        };
+
+        fetch("../api/ratings", {
+            method: "DELETE",
+            body: JSON.stringify({
+                "ratingId": id
+            })
+        })
+        .then(res => {
+            if (!res.ok) {
+                throw new Error("Response was not ok");
+            };
+        })
+        .catch(e => {
+            console.error(e);
+
+            toast("Something went wrong deleting your rating", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        });
+    };
+
     useEffect(() => {
         getActivity();
     }, []);
@@ -308,6 +343,26 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
 
                                                         <Button type="submit">Edit rating</Button>
                                                     </Form>
+                                                </Modal.Body>
+                                            </Modal.Dialog>
+                                        </Modal.Container>
+                                    </Modal.Backdrop>
+                                </Modal>
+
+                                <Modal>
+                                    <Button variant="danger">Delete Rating</Button>
+
+                                    <Modal.Backdrop>
+                                        <Modal.Container>
+                                            <Modal.Dialog>
+                                                <Modal.CloseTrigger />
+
+                                                <Modal.Header>
+                                                    <Modal.Heading>Are you sure you want to delete your rating?</Modal.Heading>
+                                                </Modal.Header>
+
+                                                <Modal.Body>
+                                                    <Button onPress={deleteRating} id={`${rating["id"]}`} variant="danger">Delete Rating</Button>
                                                 </Modal.Body>
                                             </Modal.Dialog>
                                         </Modal.Container>
