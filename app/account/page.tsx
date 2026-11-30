@@ -24,9 +24,9 @@ export default function Page() {
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
-        const email = formData.get("")?.toString();
+        const email = formData.get("newEmail")?.toString();
 
-        if (!email || email.trim().length === 0) {
+        if (!email || typeof email !== "string" || email.trim().length === 0) {
             toast("That is not a valid email", {
                 actionProps: {
                     variant: "danger"
@@ -75,7 +75,7 @@ export default function Page() {
             });
         };
 
-        fetch("../aoi/account", {
+        fetch("../api/account", {
             method: "PUT",
             body: JSON.stringify({
                 oldPassword: oldPassword,
@@ -86,6 +86,8 @@ export default function Page() {
             if (!res.ok) {
                 throw new Error("Response was not ok");
             };
+
+            redirect("/signin");
         })
         .catch(e => {
             console.error(e);

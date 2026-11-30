@@ -173,7 +173,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
     const body = await req.json();
     const id: number = body["id"];
     const name: string = body["name"];
-    const description: string = body["descrption"];
+    const description: string = body["description"];
 
     if (!id || typeof id !== "number" || Number.isNaN(id) || id < 1) {
         return NextResponse.json(
@@ -217,7 +217,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
 
     if (name && typeof name === "string" && name.trim().length !== 0) {
         try {
-            await sql`UPDATE activities SET name=${name} WHERE id=${id} userid=${userId};`;
+            await sql`UPDATE activities SET name=${name} WHERE id=${id} AND userid=${userId};`;
         } catch (e) {
             console.error(e);
 
@@ -232,6 +232,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
 
     if (description && typeof description === "string" && description.trim().length !== 0) {
         try {
+            console.log(description);
             await sql`UPDATE activities SET description=${description} WHERE id=${id} AND userid=${userId};`;
         } catch (e) {
             console.error(e);
@@ -313,6 +314,32 @@ export async function DELETE(req: NextRequest): Promise<NextResponse> {
         return NextResponse.json(
             {
                 "error": "Something went wrong getting activity details"
+            },
+            { status: 500 }
+        );
+    };
+
+    try {
+        await sql`DELETE FROM ratings WHERE activity=${id};`;
+    } catch (e) {
+        console.error(e);
+        
+        return NextResponse.json(
+            {
+                "error": "Something went wrong deleting ratings on this activity"
+            },
+            { status: 500 }
+        );
+    };
+
+    try {
+        await sql`DELETE FROM activities WHERE id=${id};`;
+    } catch (e) {
+        console.error(e);
+
+        return NextResponse.json(
+            {
+                "error": "Something went wrong deleting activity"
             },
             { status: 500 }
         );

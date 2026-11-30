@@ -92,7 +92,7 @@ export default function Page() {
             return;
         };
 
-        fetch(`../activities?id=${id}`, {
+        fetch(`../api/activities?id=${id}`, {
             method: "GET"
         })
         .then(res => {
@@ -103,8 +103,10 @@ export default function Page() {
             return res.json();
         })
         .then(json => {
-            const name = json["name"];
-            const description = json["description"];
+            console.log(json);
+
+            const name = json["activity"]["name"];
+            const description = json["activity"]["description"];
 
             const editId = document.getElementById("editId");
             const editName = document.getElementById("editName");
@@ -139,7 +141,7 @@ export default function Page() {
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
-        const id: number = Number(formData.get("id")?.toString());
+        const id: number = Number(formData.get("editId")?.toString());
         const name: string|undefined = formData.get("editName")?.toString();
         const description: string|undefined = formData.get("editDescription")?.toString();
 
@@ -370,8 +372,6 @@ export default function Page() {
                                 <Form onSubmit={editActivity}>
                                     <Label htmlFor="editId">Activity id</Label>
                                     <Input type="number" id="editId" name="editId" />
-
-                                    <Button type="submit">Fill in current info</Button>
 
                                     <Label htmlFor="editName">New Name:</Label>
                                     <Input type="text" id="editName" name="editName" required />
