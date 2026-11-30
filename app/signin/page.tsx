@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Input, Button } from "@heroui/react";
+import { Label, Link, Input, Button } from "@heroui/react";
 
 import { authClient } from "../../lib/auth-client";
 
@@ -35,6 +35,8 @@ export default function Page() {
 
                 <Button type="submit">Sign In</Button>
             </form>
+
+            <p>Sign Up on this <Link href="/signup">page</Link>!</p>
         </div>
     );
 };
