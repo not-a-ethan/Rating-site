@@ -26,7 +26,7 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
     };
 
     const body = await req.json();
-    const email = body["json"];
+    const email = body["email"];
 
     if (!email || typeof email !== "string" || email.trim().length === 0) {
         return NextResponse.json(
