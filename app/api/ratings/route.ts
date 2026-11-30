@@ -205,6 +205,33 @@ export async function PUT(req: NextRequest): Promise<NextResponse> {
         );
     };
 
+    if (!title || title.trim().length === 0) {
+        return NextResponse.json(
+            {
+                "error": "That is not a valid title"
+            },
+            { status: 400 }
+        );
+    };
+
+    if (!description || description.trim().length === 0) {
+        return NextResponse.json(
+            {
+                "error": "That is not a valid description"
+            },
+            { status: 400 }
+        );
+    };
+
+    if (!rating || Number.isNaN(rating) || rating < 0 || rating > 10) {
+        return NextResponse.json(
+            {
+                "error": "That is not a valid rating"
+            },
+            { status: 400 }
+        );
+    };
+
     try {
         const rating: RatingsTable[] = await sql`SELECT* FROM ratings WHERE id=${id};`;
 

@@ -4,7 +4,7 @@ import { use, useState, useEffect } from "react";
 
 import { redirect } from "next/navigation";
 
-import { Button, Card, Form, Input, Label, Modal, toast } from "@heroui/react";
+import { Button, Card, Form, Input, Label, Modal, TextField, toast } from "@heroui/react";
 
 import { authClient } from "@/lib/auth-client";
 
@@ -33,6 +33,11 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
     const [activity, setActivity] = useState<ActivitiesTable>();
     const [ratings, setRatings] = useState<RatingsTable[]>([]);
     const [users, setUsers] = useState<usersInterace>({});
+    const [userId, setUserId] = useState<string>("");
+
+    if (session && !isPending && userId === "") {
+        setUserId(session["session"]["userId"]);
+    };
 
     function getActivity(): void {
         fetch(`../api/activities?id=${slug}`, {
@@ -153,6 +158,70 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
         });
     };
 
+    function editRating(e: React.SyntheticEvent<HTMLFormElement>): void {
+        e.preventDefault()
+
+        const formData = new FormData(e.currentTarget);
+        const id: number = Number(e.currentTarget.id);
+        const title: string|undefined = formData.get("newTitle")?.toString();
+        const description: string|undefined = formData.get("newDescription")?.toString();
+        const rating: number = Number(formData.get("newRatings")?.toString());
+
+        if (!title || title.trim().length === 0) {
+            toast("That is not a valid title", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+
+            return;
+        };
+
+        if (!description || description.trim().length === 0) {
+            toast("That is not a valid description", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+
+            return;
+        };
+
+        if (!rating || Number.isNaN(rating) || rating < 0 || rating > 10) {
+            toast("That is not a valid rating", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+
+            return;
+        };
+
+        fetch("../apiratings", {
+            method: "PUT",
+            body: JSON.stringify({
+                ratingId: id,
+                title: title,
+                description: description,
+                rating: rating
+            })
+        })
+        .then(res => {
+            if (!res.ok) {
+                throw new Error("Response was not ok");
+            };
+        })
+        .catch(e => {
+            console.error(e);
+
+            toast("Something went wrong updating ratings", {
+                actionProps: {
+                    variant: "danger"
+                }
+            });
+        });
+    };
+
     useEffect(() => {
         getActivity();
     }, []);
@@ -196,7 +265,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
                 </Modal.Backdrop>
             </Modal>
 
-            {ratings.map((rating) => (
+            {ratings.map((rating: RatingsTable) => (
                 <Card key={rating["id"]}>
                     <Card.Title>{rating["title"]}</Card.Title>
                     <Card.Description>
@@ -205,6 +274,47 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
                         <br />
                         
                         {rating["description"]}
+
+                        {(userId && rating["userid"] && rating["userid"] === userId) ? (
+                            <>
+                                <Modal>
+                                    <Button>Edit Rating</Button>
+
+                                    <Modal.Backdrop>
+                                        <Modal.Container>
+                                            <Modal.Dialog>
+                                                <Modal.CloseTrigger />
+
+                                                <Modal.Header>
+                                                    <Modal.Heading>Edit Rating</Modal.Heading>
+                                                </Modal.Header>
+
+                                                <Modal.Body>
+                                                    <Form onSubmit={editRating} id={rating.id.toString()}>
+                                                        <TextField defaultValue={rating["title"]} isRequired>
+                                                            <Label htmlFor="newTitle">Title</Label>
+                                                            <Input type="text" id="newTitle" name="newTitle" />
+                                                        </TextField>
+
+                                                        <TextField defaultValue={rating["description"]} isRequired>
+                                                            <Label htmlFor="newDescription">Description</Label>
+                                                            <Input type="text" id="newDescription" name="newDescription" />
+                                                        </TextField>
+
+                                                        <TextField defaultValue={rating["rating"].toString()} isRequired>
+                                                            <Label htmlFor="newRating">New Rating</Label>
+                                                            <Input type="number" id="newRating" name="newRating" />
+                                                        </TextField>
+
+                                                        <Button type="submit">Edit rating</Button>
+                                                    </Form>
+                                                </Modal.Body>
+                                            </Modal.Dialog>
+                                        </Modal.Container>
+                                    </Modal.Backdrop>
+                                </Modal>
+                            </>    
+                        ) : (<></>)}
                     </Card.Description>
                 </Card>
             ))}
