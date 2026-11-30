@@ -28,7 +28,7 @@ Auth required? YES
 
 Deletes the current user
 
-## Account
+## Activities
 
 Methods: `GET`, `POST`, `PUT`, `DELETE`
 
@@ -103,7 +103,7 @@ Methods: `PUT`, `DELETE`
 
 Endpoint: `/api/users`
 
-## PUT
+### PUT
 
 Auth required? YES
 
@@ -116,7 +116,7 @@ Body:
 }
 ```
 
-## DELETE
+### DELETE
 
 Auth required? YES
 
@@ -128,6 +128,54 @@ Body:
     "email": "string"
 }
 ```
+
+## Admin Moderation
+
+Methods: `POST`, `DELETE`
+
+Endpoint: `/api/admin/moderation`
+
+### POST
+
+Auth required? YES
+
+Allows admins to ban and unban users
+
+#### Ban
+
+Body:
+```json
+{
+    "userId": "string",
+    "action": "ban",
+    "reason": "string",
+    "permBan": "boolean",
+    "banLength": "number|undefined" /*Only needed of permBan === false. Value is in seconds*/
+}
+```
+
+#### Unban
+
+Body:
+```json
+{
+    "userId": "string",
+    "action": "unban",
+}
+```
+### DELETE
+
+Auth required? YES
+
+Allows admins to delete any user (as the users data)
+
+Body:
+```json
+{
+    "userId": "string"
+}
+```
+
 
 ## Ratings
 
