@@ -6,6 +6,8 @@ import { Button, Form, Input, Label, Modal, toast } from "@heroui/react";
 
 import { authClient } from "@/lib/auth-client";
 
+import styles from "./page.module.css";
+
 export default function Page() {
     const {
         data: session,
@@ -129,11 +131,13 @@ export default function Page() {
     };
 
     return (
-        <div>
+        <div className={`${styles.page}`}>
             <h1>Account Settings</h1>
 
+            <h2>Change Stuff </h2>
+
             <Modal>
-                <Button>Change Email</Button>
+                <Button className={`${styles.openModalButton}`}>Change Email</Button>
 
                 <Modal.Backdrop>
                     <Modal.Container>
@@ -158,29 +162,7 @@ export default function Page() {
             </Modal>
 
             <Modal>
-                <Button variant="danger">DELETE ACCOUNT</Button>
-
-                <Modal.Backdrop>
-                    <Modal.Container>
-                        <Modal.Dialog>
-                            <Modal.CloseTrigger />
-
-                            <Modal.Header>
-                                <Modal.Heading>DELETE ACCOUNT</Modal.Heading>
-
-                                <Modal.Body>
-                                    Are you absolutly sure you want to delete your account? This CAN NOT be undone.
-
-                                    <Button variant="danger" onClick={deleteAccount}>Delete Account</Button>
-                                </Modal.Body>
-                            </Modal.Header>
-                        </Modal.Dialog>
-                    </Modal.Container>
-                </Modal.Backdrop>
-            </Modal>
-
-            <Modal>
-                <Button>Change Password</Button>
+                <Button className={`${styles.openModalButton}`}>Change Password</Button>
 
                 <Modal.Backdrop>
                     <Modal.Container>
@@ -202,6 +184,30 @@ export default function Page() {
                                     <Button type="submit">Change Password</Button>
                                 </Form>
                             </Modal.Body>
+                        </Modal.Dialog>
+                    </Modal.Container>
+                </Modal.Backdrop>
+            </Modal>
+
+            <h2>Danger Zone</h2>
+
+            <Modal>
+                <Button variant="danger" className={`${styles.openModalButton}`}>DELETE ACCOUNT</Button>
+
+                <Modal.Backdrop>
+                    <Modal.Container>
+                        <Modal.Dialog>
+                            <Modal.CloseTrigger />
+
+                            <Modal.Header>
+                                <Modal.Heading>DELETE ACCOUNT</Modal.Heading>
+
+                                <Modal.Body>
+                                    Are you absolutly sure you want to delete your account? This CAN NOT be undone.
+
+                                    <Button variant="danger" onClick={deleteAccount}>Delete Account</Button>
+                                </Modal.Body>
+                            </Modal.Header>
                         </Modal.Dialog>
                     </Modal.Container>
                 </Modal.Backdrop>

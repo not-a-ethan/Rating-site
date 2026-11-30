@@ -8,6 +8,8 @@ import { Button, Form, Label, Modal, Input, toast } from "@heroui/react";
 
 import { authClient } from "@/lib/auth-client";
 
+import styles from "./page.module.css";
+
 export default function Page() {
     const {
         data: session,
@@ -300,13 +302,13 @@ export default function Page() {
     };
 
     return (
-        <div>
+        <div className={`${styles.page}`}>
             <h1>Admin</h1>
 
             <h2>Activties</h2>
 
             <Modal>
-                <Button>Create Activity</Button>
+                <Button className={`${styles.openModalButton}`}>Create Activity</Button>
 
                 <Modal.Backdrop>
                     <Modal.Container>
@@ -336,7 +338,7 @@ export default function Page() {
             </Modal>
 
             <Modal>
-                <Button>Edit Activity</Button>
+                <Button className={`${styles.openModalButton}`}>Edit Activity</Button>
 
                 <Modal.Backdrop>
                     <Modal.Container>
@@ -376,7 +378,7 @@ export default function Page() {
             </Modal>
 
             <Modal>
-                <Button variant="danger">Delete Activity</Button>
+                <Button variant="danger" className={`${styles.openModalButton}`}>Delete Activity</Button>
 
                 <Modal.Backdrop>
                     <Modal.Container>
@@ -403,7 +405,7 @@ export default function Page() {
             <h2>Users</h2>
 
             <Modal>
-                <Button>Promote to Admin</Button>
+                <Button className={`${styles.openModalButton}`}>Promote to Admin</Button>
 
                 <Modal.Backdrop>
                     <Modal.Container>
@@ -428,7 +430,7 @@ export default function Page() {
             </Modal>
 
             <Modal>
-                <Button>Demote from Admin</Button>
+                <Button className={`${styles.openModalButton}`}>Demote from Admin</Button>
 
                 <Modal.Backdrop>
                     <Modal.Container>

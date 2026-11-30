@@ -46,7 +46,7 @@ export default async function RootLayout({
         <ThemeProvider>
           {children}
 
-          <footer><Link href="/">Home</Link> | <Link href="activities">Activities</Link> | <Link href="account">Account</Link> | {isAdmin ? <Link href="/admin">Admin</Link> : <></>} <ThemeSwitcher className="inline" /></footer>
+          <footer><Link href="/">Home</Link> | <Link href="activities">Activities</Link> | <Link href="account">Account</Link> | {isAdmin ? <span><Link href="/admin">Admin</Link> | </span> : <></>} <ThemeSwitcher className="inline" /></footer>
 
           <Toast.Provider />
         </ThemeProvider>
